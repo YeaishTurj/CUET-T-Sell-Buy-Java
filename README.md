@@ -17,35 +17,57 @@ Developed for the *Software Development with JAVA* course using JavaFX, JDBC, an
 
 ## Table of Contents
 
-- [Project Goals](#project-goals)
-- [Key Features](#key-features)
+- [What Problem It Solves](#what-problem-it-solves)
+- [Main Workflow](#main-workflow)
+- [Key Features & Roles](#key-features--roles)
 - [Demo & Screenshots](#demo--screenshots)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
+- [Architecture & Tech Stack](#architecture--tech-stack)
+- [Repository Structure](#repository-structure)
 - [Database Schema](#database-schema)
 - [Getting Started](#getting-started)
-- [Impact](#impact)
-- [Summary](#summary)
+- [Available Scripts & Verification](#available-scripts--verification)
+- [Security Notes](#security-notes)
 - [Collaborators](#collaborators)
 
 ---
 
-## Project Goals
+## What Problem It Solves
 
-- Empower CUET students to start small-scale T-shirt businesses with minimal technical barriers
-- Provide a structured, user-friendly platform to **browse**, **post**, and **purchase** products
-- Foster campus entrepreneurship and strengthen the CUET student community
+Student-run campus T-shirt ventures often rely on informal chat threads that make tracking stock, prices, and product photos difficult. CUET T-Sell & Buy provides a structured desktop marketplace built on three pillars:
+
+1. **Campus-Only Access**: Registration and sign-in are restricted to official CUET email addresses.
+2. **Organized Storefronts**: Sellers manage descriptions, pricing, stock quantities, and up to 5 images per listing in one dashboard.
+3. **Centralized JDBC Configuration**: Database credentials live in one `DatabaseConnection` loader driven by environment variables or `db.properties`.
 
 ---
 
-## Key Features
+## Main Workflow
 
-- **CUET Email Authentication:** Registration and login are restricted to official CUET emails to ensure a secure, student-only environment.
-- **Seller Dashboard:** Sellers can register their business, manage products, track inventory, and update listings easily.
-- **Product Listing & Search:** Buyers can explore a wide range of products, filter by price or arrival date, and find exactly what they need.
-- **Direct Buyer-Seller Contact:** Enables direct communication for custom orders or inquiries via phone, WhatsApp, and Facebook links.
-- **Image Upload & Product Management:** Support for uploading up to 5 images per product along with descriptions, prices, and stock details.
-- **Centralized JDBC + MySQL Backend:** Database credentials are managed in a single `DatabaseConnection` class via environment variables or `db.properties`.
+```text
+Welcome Screen
+ ↓
+Select Buyer or Seller
+ ↓
+Register / Sign In (CUET Email)
+ ↓
+Buyer: Browse, Filter & Contact Seller  |  Seller: Upload, Update & Manage Stock
+ ↓
+Direct Order Coordination (Phone / WhatsApp / Facebook)
+```
+
+---
+
+## Key Features & Roles
+
+### Roles
+- **`BUYER`**: Registers with a CUET email, browses T-shirt listings, filters by price or arrival date, inspects multi-image product views, and contacts sellers directly.
+- **`SELLER`**: Registers a campus shop, uploads listings with up to 5 images (`LONGBLOB`), tracks stock quantities, and updates or deletes products.
+
+### Core Features
+- Direct buyer-seller contact via phone, WhatsApp, and Facebook links
+- Up to 5 product images stored and retrieved via MySQL `LONGBLOB`
+- Centralized JDBC connection management via `DatabaseConnection.connect()`
+- Custom JavaFX styling with bundled fonts and FXML layouts
 
 ---
 
@@ -64,18 +86,23 @@ Screens included in the application:
 
 ---
 
-## Tech Stack
+## Architecture & Tech Stack
 
-- **Frontend:** JavaFX 21 (GUI + FXML + ControlsFX)
-- **Backend:** Java (JDK 21 default; JDK 17+ compatible), JDBC
-- **Database:** MySQL / MariaDB
-- **Build Tool:** Apache Maven
-- **IDE:** IntelliJ IDEA
-- **Version Control:** Git
+- **Desktop Client**: JavaFX 21 with FXML views, custom CSS styling, and ControlsFX components.
+- **Data Access**: Plain JDBC through a centralized `DatabaseConnection` utility loading credentials from environment variables (`DB_URL`, `DB_USER`, `DB_PASSWORD`) or `App/db.properties`.
+- **Database**: MySQL 8 / MariaDB relational schema storing buyers, sellers, and binary product images.
+
+| Technology | Version          | Purpose                            |
+| ---------- | ---------------- | ---------------------------------- |
+| Java       | 21 (17+ compat.) | Application runtime & language     |
+| JavaFX     | 21               | Desktop GUI, FXML & ControlsFX     |
+| JDBC       | —                | MySQL database connectivity        |
+| MySQL      | 8 / MariaDB      | Relational storage & image BLOBs   |
+| Maven      | 3.9+             | Build & dependency management      |
 
 ---
 
-## Project Structure
+## Repository Structure
 
 ```text
 CUET-T-Sell-Buy-Java/
@@ -115,11 +142,11 @@ CUET-T-Sell-Buy-Java/
 
 Schema file: [`App/src/main/resources/sql/CUET_T_SELL_DB.sql`](./App/src/main/resources/sql/CUET_T_SELL_DB.sql) (`CUET_T_SELL_DB`)
 
-| Table     | Key Columns                                                                                     | Purpose                           |
-| --------- | ----------------------------------------------------------------------------------------------- | --------------------------------- |
-| `buyer`   | `email` (PK), `name`, `password`                                                                | Registered student buyers         |
-| `seller`  | `email` (PK), `name`, `password`, `contact`, `w_app`, `facebook_link`                           | Registered campus T-shirt sellers |
-| `product` | `product_id` (PK, AI), `seller_email` (FK → `seller`), `product_title`, `quantity`, `price`, `description`, `mainImg` (`LONGBLOB`), `addImg1`–`addImg4` (`LONGBLOB`) | T-shirt listings & images |
+| Table     | Key Columns                                                                                                                                                            | Purpose                           |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `buyer`   | `email` (PK), `name`, `password`                                                                                                                                       | Registered student buyers         |
+| `seller`  | `email` (PK), `name`, `password`, `contact`, `w_app`, `facebook_link`                                                                                                  | Registered campus T-shirt sellers |
+| `product` | `product_id` (PK, AI), `seller_email` (FK → `seller`), `product_title`, `quantity`, `price`, `description`, `mainImg` (`LONGBLOB`), `addImg1`–`addImg4` (`LONGBLOB`) | T-shirt listings & images         |
 
 ---
 
@@ -130,7 +157,15 @@ Schema file: [`App/src/main/resources/sql/CUET_T_SELL_DB.sql`](./App/src/main/re
 - **Apache Maven 3.9+**
 - **MySQL 8** or **MariaDB** (e.g., via XAMPP)
 
-### 1. Database Setup
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YeaishTurj/CUET-T-Sell-Buy-Java.git
+cd CUET-T-Sell-Buy-Java
+```
+
+### 2. Database Setup
+
 1. Create a database named `CUET_T_SELL_DB`.
 2. Import the schema dump:
    ```bash
@@ -143,46 +178,57 @@ Schema file: [`App/src/main/resources/sql/CUET_T_SELL_DB.sql`](./App/src/main/re
    ```
    Restart MySQL and verify with `SHOW VARIABLES LIKE 'max_allowed_packet';`.
 
-### 2. Configure Database Credentials
-Copy the example properties file and update your local credentials (never commit `db.properties`):
+### 3. Configure Database Credentials
+
+Copy the template and update your local credentials (never commit `db.properties`):
+
 ```bash
 cp App/db.properties.example App/db.properties
 ```
+
 ```properties
 db.url=jdbc:mysql://localhost:3306/CUET_T_SELL_DB
 db.user=root
 db.password=
 ```
-You can also override any value with environment variables: `DB_URL`, `DB_USER`, `DB_PASSWORD`.
 
-### 3. Build & Run
+Any value can also be overridden via environment variables: `DB_URL`, `DB_USER`, `DB_PASSWORD`.
+
+### 4. Run Locally
+
 ```bash
 cd App
 mvn clean javafx:run
 ```
-On JDK 17, compile with:
-```bash
-cd App
-mvn clean compile -Dmaven.compiler.source=17 -Dmaven.compiler.target=17
-```
 
 ---
 
-## Impact
+## Available Scripts & Verification
 
-- **Startup Support:** Kickstarts student-led ventures with a simple and professional platform
-- **Organized Marketplace:** Eliminates chaos from informal selling through structured listings and management
-- **Community Building:** Encourages peer-to-peer interaction and supports entrepreneurship within CUET
-- **Better Shopping Experience:** Helps buyers find affordable, creative T-shirts from their own campus community
+| Command                                                                  | Description                                  |
+| ------------------------------------------------------------------------ | -------------------------------------------- |
+| `cd App && mvn clean javafx:run`                                         | Compile and launch the JavaFX desktop app    |
+| `cd App && mvn clean compile`                                            | Compile project using JDK 21                 |
+| `cd App && mvn clean compile -Dmaven.compiler.source=17 -Dmaven.compiler.target=17` | Compile on JDK 17 using compatibility flags  |
 
 ---
 
-## Summary
+## Security Notes
 
-**CUET T-Sell & Buy** is more than just a software project — it's a practical tool for empowering student entrepreneurs. With clean architecture, a smooth interface, and centralized backend configuration, the platform is easy to run, demo, and extend.
+- **Secret Protection**: `App/db.properties` is gitignored — keep real database credentials in `db.properties` or environment variables only.
+- **Single Connection Boundary**: All controllers acquire connections via `DatabaseConnection.connect()` instead of hardcoding credentials.
+- **Note on Course Scope**: As a university JavaFX course project, it is intended for local desktop execution rather than direct public internet deployment.
 
 ---
 
 ## Collaborators
 
 - [**Mohammad Zia**](https://github.com/zia002)
+
+---
+
+<div align="center">
+
+Built with Java · JavaFX · JDBC · MySQL
+
+</div>
