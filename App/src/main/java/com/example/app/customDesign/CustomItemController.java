@@ -67,7 +67,7 @@ public class CustomItemController implements Initializable {
         singleItem1=item;
         itemOwner1=owner;
         product1ImageList=item.getImageList();
-        itemImage1.setImage(product1ImageList.getFirst());
+        itemImage1.setImage(product1ImageList.get(0));
         itemBox1.setVisible(true);
     }
     public void setData2(Product item,Owner owner){
@@ -77,7 +77,7 @@ public class CustomItemController implements Initializable {
         singleItem2=item;
         itemOwner2=owner;
         product2ImageList=item.getImageList();
-        itemImage2.setImage(product2ImageList.getFirst());
+        itemImage2.setImage(product2ImageList.get(0));
         itemBox2.setVisible(true);
     }
 

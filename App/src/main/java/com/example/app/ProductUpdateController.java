@@ -1,5 +1,6 @@
 //package com.example.app;
 //
+//import com.example.app.database.DatabaseConnection;
 //import javafx.application.Platform;
 //import javafx.event.ActionEvent;
 //import javafx.fxml.FXML;
@@ -56,24 +57,6 @@
 //            showSellerProducts();
 //        } catch (SQLException e) {
 //            throw new RuntimeException(e);
-//        }
-//    }
-//
-//    private void connectToDatabase() {
-//        String url = "jdbc:mysql://localhost:3306/CUET_T_SELL_DB";
-//        String user = "root";
-//        String password = "";
-//
-//        try{
-//            Class.forName("com.mysql.cj.jdbc.Driver");
-//        } catch (ClassNotFoundException e) {
-//            System.out.println("Driver not loaded!");
-//        }
-//
-//        try {
-//            connection = DriverManager.getConnection(url, user, password);
-//        }catch (SQLException e){
-//            System.out.println("Connection failed!");
 //        }
 //    }
 //
@@ -279,6 +262,7 @@
 
 package com.example.app;
 
+import com.example.app.database.DatabaseConnection;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -346,21 +330,7 @@ public class ProductUpdateController implements Initializable {
     }
 
     private void connectToDatabase() {
-        String url = "jdbc:mysql://localhost:3306/CUET_T_SELL_DB";
-        String user = "root";
-        String password = "";
-
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            System.out.println("Driver not loaded!");
-        }
-
-        try {
-            connection = DriverManager.getConnection(url, user, password);
-        } catch (SQLException e) {
-            System.out.println("Connection failed!");
-        }
+        connection = DatabaseConnection.connect();
     }
 
     private void showSellerProducts() {

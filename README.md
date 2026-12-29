@@ -6,9 +6,9 @@
 
 ### 🎯 Project Goals
 
-- Empower CUET students to start small-scale T-shirt businesses with minimal technical barriers  
-- Provide a structured, user-friendly platform to **browse**, **post**, and **purchase** products  
-- Foster campus entrepreneurship and strengthen the CUET student community  
+- Empower CUET students to start small-scale T-shirt businesses with minimal technical barriers
+- Provide a structured, user-friendly platform to **browse**, **post**, and **purchase** products
+- Foster campus entrepreneurship and strengthen the CUET student community
 
 ---
 
@@ -29,43 +29,94 @@
 - **Image Upload & Product Management**  
   Support for adding images, descriptions, prices, and stock details with an intuitive interface
 
-- **Secure Backend (JDBC + MySQL)**  
-  Robust backend implementation using Java JDBC for seamless and reliable database operations  
+- **Centralized JDBC + MySQL Backend**  
+  Database connections are configured once in `DatabaseConnection` via environment variables or `db.properties`
 
 ---
 
 ### 🛠 Tech Stack
 
-- **Frontend:** JavaFX (GUI)  
-- **Backend:** Java, JDBC  
-- **Database:** MySQL  
-- **IDE:** IntelliJ IDEA  
-- **Version Control:** Git  
+- **Frontend:** JavaFX 21 (GUI + FXML + ControlsFX)
+- **Backend:** Java, JDBC
+- **Database:** MySQL / MariaDB
+- **Build Tool:** Apache Maven
+- **IDE:** IntelliJ IDEA
+- **Version Control:** Git
 
 ---
 
-### 🖼 UI Preview (Included in Project)
+### 🎥 Demo & Screenshots
 
-1. Welcome Page  
-2. Buyer Sign-In & Registration  
-3. Product Exploration  
-4. Seller Sign-In & Dashboard  
-5. Product Upload, Update, and Deletion  
+> **Video Walkthrough:** _Coming soon — add your YouTube demo link here._
+
+> **Preview GIF:** _Add `docs/demo.gif` here after recording._
+
+Screens included in the application:
+1. Welcome Page
+2. Buyer Sign-In & Registration
+3. Product Exploration & Search
+4. Seller Sign-In & Dashboard
+5. Product Upload, Update, and Deletion
+
+---
+
+### 🚀 Getting Started
+
+#### Prerequisites
+- **JDK 21** (or JDK 17+ using compiler flags below)
+- **Apache Maven 3.9+**
+- **MySQL 8** or **MariaDB** (e.g., via XAMPP)
+
+#### 1. Database Setup
+1. Create a database named `CUET_T_SELL_DB`.
+2. Import the schema dump:
+   ```bash
+   mysql -u root -p CUET_T_SELL_DB < App/src/main/resources/sql/CUET_T_SELL_DB.sql
+   ```
+3. Because product images are stored as `LONGBLOB`, increase `max_allowed_packet` in your MySQL config (`my.ini` / `my.cnf`, e.g., `/opt/lampp/etc/my.cnf` for XAMPP):
+   ```ini
+   [mysqld]
+   max_allowed_packet = 16M
+   ```
+   Restart MySQL and verify with `SHOW VARIABLES LIKE 'max_allowed_packet';`.
+
+#### 2. Configure Database Credentials
+Copy the example properties file and update your local credentials (never commit `db.properties`):
+```bash
+cp App/db.properties.example App/db.properties
+```
+```properties
+db.url=jdbc:mysql://localhost:3306/CUET_T_SELL_DB
+db.user=root
+db.password=
+```
+You can also override any value with environment variables: `DB_URL`, `DB_USER`, `DB_PASSWORD`.
+
+#### 3. Build & Run
+```bash
+cd App
+mvn clean javafx:run
+```
+On JDK 17, compile with:
+```bash
+cd App
+mvn clean compile -Dmaven.compiler.source=17 -Dmaven.compiler.target=17
+```
 
 ---
 
 ### 📌 Impact
 
-- **Startup Support:** Kickstarts student-led ventures with a simple and professional platform  
-- **Organized Marketplace:** Eliminates chaos from informal selling through structured listings and management  
-- **Community Building:** Encourages peer-to-peer interaction and supports entrepreneurship within CUET  
-- **Better Shopping Experience:** Helps buyers find affordable, creative T-shirts from their own campus community  
+- **Startup Support:** Kickstarts student-led ventures with a simple and professional platform
+- **Organized Marketplace:** Eliminates chaos from informal selling through structured listings and management
+- **Community Building:** Encourages peer-to-peer interaction and supports entrepreneurship within CUET
+- **Better Shopping Experience:** Helps buyers find affordable, creative T-shirts from their own campus community
 
 ---
 
 ### 📋 Summary
 
-**CUET T-Sell & Buy** is more than just a software project—it’s a practical tool for empowering student entrepreneurs. With clean architecture, a smooth interface, and secure backend operations, the platform is designed to scale alongside the growing needs of the CUET community. It reflects both the technical depth and creative application of software development principles learned in class.
+**CUET T-Sell & Buy** is more than just a software project—it's a practical tool for empowering student entrepreneurs. With clean architecture, a smooth interface, and centralized backend configuration, the platform is easy to run, demo, and extend.
 
 ---
 

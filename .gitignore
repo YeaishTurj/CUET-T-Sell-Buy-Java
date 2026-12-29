@@ -1,1 +1,16 @@
+# Maven build output
+target/
+App/target/
+
+# IDE & OS files
+.idea/
+App/.idea/
+*.iml
 .DS_Store
+Thumbs.db
+
+# Local DB config & logs
+db.properties
+App/db.properties
+*.log
+*.class

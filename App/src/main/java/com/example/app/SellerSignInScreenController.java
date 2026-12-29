@@ -2,6 +2,7 @@
 
 package com.example.app;
 
+import com.example.app.database.DatabaseConnection;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,7 +19,6 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.Objects;
@@ -59,21 +59,7 @@ public class SellerSignInScreenController implements Initializable {
 
     @FXML
     private void connectToDatabase() {
-        String url = "jdbc:mysql://localhost:3306/CUET_T_SELL_DB";
-        String user = "root";
-        String password = "";
-
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            System.out.println("Driver not loaded!");
-        }
-
-        try {
-            connection = DriverManager.getConnection(url, user, password);
-        } catch (SQLException e) {
-            System.out.println("Database connection failed!");
-        }
+        connection = DatabaseConnection.connect();
     }
 
     @FXML
