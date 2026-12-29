@@ -73,9 +73,11 @@ Direct Order Coordination (Phone / WhatsApp / Facebook)
 
 ## Demo & Screenshots
 
-> **Video Walkthrough:** _Coming soon — add your YouTube demo link here._
+Quick preview:
 
-> **Preview GIF:** _Add `docs/demo.gif` here after recording._
+![CUET T-Sell & Buy Demo](docs/demo.gif)
+
+**Full Walkthrough Video:** [Watch Full Walkthrough (MP4)](./cuet_tsell_buy_walkthrough.mp4) _(1280×720, 30 fps, ~34s)_
 
 Screens included in the application:
 1. Welcome Page
