@@ -73,18 +73,54 @@ Direct Order Coordination (Phone / WhatsApp / Facebook)
 
 ## Demo & Screenshots
 
-Quick preview:
+Click the preview below to watch the full **1080p HD walkthrough (`37s`)** covering Buyer sign-in, T-shirt catalog search, product details with MySQL `LONGBLOB` images, and Seller inventory management & upload.
 
-![CUET T-Sell & Buy Demo](docs/demo.gif)
+<div align="center">
+  <a href="cuet_tsell_buy_walkthrough.mp4">
+    <img src="docs/demo.gif" alt="CUET T-Sell & Buy End-to-End Product Walkthrough Preview" width="900" />
+  </a>
+  <p>
+    <a href="cuet_tsell_buy_walkthrough.mp4"><strong>▶️ Watch Full 1080p HD Walkthrough (37s MP4)</strong></a>
+  </p>
+</div>
 
-**Full Walkthrough Video:** [Watch Full Walkthrough (MP4)](./cuet_tsell_buy_walkthrough.mp4) _(1280×720, 30 fps, ~34s)_
+<details>
+<summary><strong>📸 View Key Screenshots</strong></summary>
 
-Screens included in the application:
-1. Welcome Page
-2. Buyer Sign-In & Registration
-3. Product Exploration & Search
-4. Seller Sign-In & Dashboard
-5. Product Upload, Update, and Deletion
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-buyer-dashboard.png" alt="Buyer Dashboard" />
+      <br />
+      <strong>01. Buyer Dashboard</strong><br />
+      <sub>Campus-verified buyer profile with quick access to Explore Products</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-catalog.png" alt="T-Shirt Catalog Grid" />
+      <br />
+      <strong>02. T-Shirt Catalog & Search</strong><br />
+      <sub>Searchable product grid powered by MySQL LONGBLOB images</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-details.png" alt="T-Shirt Details and Seller Contact" />
+      <br />
+      <strong>03. Product Details & Contact</strong><br />
+      <sub>Multi-image carousel, stock count & direct phone/WhatsApp/Facebook links</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screen-seller-inventory.png" alt="Seller Product Management Table" />
+      <br />
+      <strong>04. Seller Product Management</strong><br />
+      <sub>Manage live stock quantities, pricing & product listings</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
