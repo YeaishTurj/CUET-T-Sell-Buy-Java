@@ -1,75 +1,65 @@
 package com.example.app.database;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 public class DatabaseConnection {
-    public static Connection connect() {
-        String url = "jdbc:mysql://localhost:3306/CUET_T_SELL_DB";
-        String user = "root";
-        String password = "";
-        Connection connection = null;
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            connection = DriverManager.getConnection(url, user, password);
-            if (connection != null) {
-                System.out.println("Connected to the database!");
-            }else{
-                System.out.println("Database connection failed!");
+    private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/CUET_T_SELL_DB";
+    private static final String DEFAULT_USER = "root";
+    private static final String DEFAULT_PASSWORD = "";
+
+    private static Properties loadProperties() {
+        Properties props = new Properties();
+        Path[] candidates = {Path.of("db.properties"), Path.of("App", "db.properties")};
+        for (Path path : candidates) {
+            if (Files.isRegularFile(path)) {
+                try (InputStream in = Files.newInputStream(path)) {
+                    props.load(in);
+                } catch (IOException e) {
+                    System.err.println("Warning: could not read " + path + ": " + e.getMessage());
+                }
+                break;
             }
-        } catch (ClassNotFoundException | SQLException e) {
-            System.out.println("Database connection failed: " + e.getMessage());
         }
-        return connection;
+        return props;
     }
 
+    private static String resolveSetting(String envKey, Properties props, String propKey, String defaultValue) {
+        String envVal = System.getenv(envKey);
+        if (envVal != null && !envVal.isEmpty()) {
+            return envVal;
+        }
+        String propVal = props.getProperty(propKey);
+        if (propVal != null && !propVal.isEmpty()) {
+            return propVal;
+        }
+        return defaultValue;
+    }
+
+    public static Connection connect() {
+        Properties props = loadProperties();
+        String url = resolveSetting("DB_URL", props, "db.url", DEFAULT_URL);
+        String user = resolveSetting("DB_USER", props, "db.user", DEFAULT_USER);
+        String password = resolveSetting("DB_PASSWORD", props, "db.password", DEFAULT_PASSWORD);
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection(url, user, password);
+            if (connection != null) {
+                System.out.println("Connected to the database!");
+            } else {
+                System.err.println("Database connection failed: DriverManager returned null.");
+            }
+            return connection;
+        } catch (ClassNotFoundException | SQLException e) {
+            System.err.println("Database connection failed: " + e.getMessage());
+            return null;
+        }
+    }
 }
-
-
-// database name: CUET_T_SELL_DB
-
-// table buyer (name, email(primary_key), password)
-
-// table seller (name, email(primary_key), password, contact, w_app, facebook_link)
-
-// table product (product_id(primary_key, auto increment), seller_email (foreign key), product_title, quantity, price, description)
-//CREATE TABLE product (
-//  product_id INT AUTO_INCREMENT PRIMARY KEY,
-//  seller_email VARCHAR(255),
-//  product_title VARCHAR(255) NOT NULL,
-//  quantity INT NOT NULL,
-//  price DECIMAL(10, 2) NOT NULL,
-//  description TEXT,
-//  mainImg LONGBLOB NOT NULL,
-//  addImg1 LONGBLOB,
-//  addImg2 LONGBLOB,
-//  addImg3 LONGBLOB,
-//  addImg4 LONGBLOB,
-//  FOREIGN KEY (seller_email) REFERENCES seller(email) ON DELETE CASCADE
-//);
-
-//If you are using XAMPP, you need to increase the `max_allowed_packet` value in the MySQL configuration file bundled with XAMPP. Here are the steps:
-//
-//        ### **1. Locate the MySQL Configuration File**
-//The MySQL configuration file is typically named `my.ini` or `my.cnf`, and it is located in the XAMPP installation directory:
-//        - **Linux/Mac**: Look under the XAMPP directory, e.g., `/opt/lampp/etc/my.cnf`.
-//
-//        ### **2. Edit the `my.ini` or `my.cnf` File**
-//        1. Open the file in a text editor.
-//        2. Locate the `[mysqld]` section (if it doesn't exist, add it).
-//        3. Add or update the `max_allowed_packet` directive. For example:
-
-//        [mysqld]
-//        max_allowed_packet = 16M
-//
-//        ### **3. Restart the MySQL Server**
-//        1. Open the XAMPP Control Panel.
-//        2. Stop the MySQL service by clicking **Stop**.
-//        3. Start the MySQL service again by clicking **Start**.
-//
-//        ### **4. Verify the Change**
-//        1. Open the MySQL command-line tool or any database management tool (e.g., phpMyAdmin).
-//        2. Run the following SQL command:
-//              SHOW VARIABLES LIKE 'max_allowed_packet';
-//        3. Ensure the value has been updated (e.g., `16777216` for 16 MB).

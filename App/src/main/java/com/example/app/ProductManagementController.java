@@ -1,5 +1,6 @@
 package com.example.app;
 
+import com.example.app.database.DatabaseConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -54,16 +55,7 @@ public class ProductManagementController {
     }
 
     private void connectToDatabase() {
-        String url = "jdbc:mysql://localhost:3306/CUET_T_SELL_DB";
-        String user = "root";
-        String password = "";
-
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            connection = DriverManager.getConnection(url, user, password);
-        } catch (ClassNotFoundException | SQLException e) {
-            System.out.println("Database connection failed!");
-        }
+        connection = DatabaseConnection.connect();
     }
 
     private void showSellerProducts() throws SQLException {

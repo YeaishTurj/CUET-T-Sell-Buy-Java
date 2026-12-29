@@ -77,7 +77,7 @@ public class ItemScreenController {
 //        });
         facebookLink.setText(owner.getFbLink());
         emailId.setText(owner.getEmailId());
-        itemImage.setImage(imageLists.getFirst());
+        itemImage.setImage(imageLists.get(0));
         size=imageLists.size();
     }
     public void showLeftImage(MouseEvent mouseEvent) {
